@@ -48,6 +48,7 @@ Depois de juntar uma mudança na `main`, publique no painel do Render: **Manual 
 
 - **Textos, projetos e cursos:** edite [`src/dados.ts`](src/dados.ts). O site e o currículo usam o mesmo arquivo.
 - **Currículo em PDF:** com `npm run dev` aberto, acesse `/curriculo.html`, salve em PDF (A4, sem cabeçalho nem rodapé) e substitua `public/curriculo-matheus-santos.pdf`.
+- **Cópia com telefone, para enviar às vagas:** crie o arquivo `.env.local` com `VITE_TELEFONE=(11) 90000-0000`, acesse `/curriculo.html?telefone` e salve o PDF fora do projeto. O número não vai para o site nem para o GitHub.
 - **`security.txt`:** renove a data `Expires` em `public/.well-known/security.txt` antes de 30/12/2027.
 
 ## Versão anterior

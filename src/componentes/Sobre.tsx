@@ -38,8 +38,10 @@ export function Sobre() {
             <div key={area}>
               <h3>Cursos de {area.toLowerCase()}</h3>
               <ul>
-                {itens.map((item) => (
-                  <li key={item}>{item}</li>
+                {itens.map(({ nome, local }) => (
+                  <li key={nome}>
+                    {nome} ({local})
+                  </li>
                 ))}
               </ul>
             </div>
