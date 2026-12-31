@@ -1,0 +1,593 @@
+/* Menu: um circuito de uma linha só */
+
+.topo {
+  --fio: 14px;
+  /* No celular, o fio entra pela borda da tela. */
+  --entrada: calc(50% - 50vw);
+  /* Área de clique além do texto, dos dois lados. */
+  --folga: 0.25rem;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tinta);
+  /* Cobre o fio claro que aparece quando a altura do menu não fecha em pixels inteiros. */
+  box-shadow: 0 1px var(--tinta);
+  font: 600 clamp(0.8125rem, 4.8vw, 1.0625rem) / 1.3 var(--titulo);
+}
+
+.topo a {
+  position: relative;
+  padding: 0.7rem var(--folga) 1.65rem;
+  color: var(--claro-2);
+  text-decoration: none;
+}
+
+.topo a:hover,
+.topo [aria-current],
+.topo .marca {
+  color: #fff;
+}
+
+.topo a:focus-visible {
+  outline-width: 2px;
+  outline-offset: -2px;
+}
+
+.topo nav {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  margin-inline: calc(-1 * var(--folga));
+}
+
+/* O fio vai até a última seção, e a corrente, até a atual. */
+.topo nav::before,
+.topo nav::after,
+.marca::before {
+  content: '';
+  position: absolute;
+  bottom: var(--fio);
+  left: var(--entrada);
+  height: 2px;
+}
+
+.topo nav::before {
+  right: 0;
+  right: anchor(--ultima center);
+  background: var(--trilha);
+}
+
+.topo nav::after {
+  right: calc(100% - var(--entrada));
+  right: anchor(--atual center, calc(100% - var(--entrada)));
+  background: var(--sinal);
+  transition: right 0.4s 0.1s ease-in-out;
+}
+
+.topo nav a:last-child {
+  anchor-name: --ultima;
+}
+
+.topo [aria-current] {
+  anchor-name: --atual;
+}
+
+.topo nav [aria-current]:last-child {
+  anchor-name: --ultima, --atual;
+}
+
+.topo nav a::after {
+  content: '';
+  position: absolute;
+  bottom: calc(var(--fio) - 4px);
+  left: calc(50% - 5px);
+  z-index: 1;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--trilha);
+  border-radius: 50%;
+  background: var(--tinta);
+  transition: 0.2s 0.25s;
+  transition-property: border-color, background-color;
+}
+
+.topo nav a:hover::after,
+.topo nav a:has(~ [aria-current])::after,
+.topo [aria-current]::after {
+  border-color: var(--sinal);
+}
+
+.topo [aria-current]::after {
+  background: var(--sinal);
+}
+
+.marca {
+  display: none;
+}
+
+/* Início */
+
+.inicio {
+  background: var(--tinta);
+  color: #fff;
+  padding-block: clamp(1.5rem, 4vw, 3rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.inicio-colunas {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.apresentacao {
+  align-self: center;
+}
+
+.apresentacao img {
+  border-radius: 50%;
+}
+
+.apresentacao h1 {
+  margin-top: 1.25rem;
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  line-height: 1;
+}
+
+.apresentacao p {
+  max-width: 34rem;
+  margin-top: 1rem;
+  color: var(--claro-2);
+}
+
+.apresentacao .lema {
+  margin-top: 0.4rem;
+  color: var(--sinal);
+  font: 600 1.5rem/1.2 var(--titulo);
+}
+
+.apresentacao .objetivo {
+  margin-top: 1.5rem;
+  color: #fff;
+  font-size: 1.3rem;
+  line-height: 1.45;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.botao {
+  display: inline-block;
+  padding: 0.65rem 1.15rem;
+  border: 1.5px solid var(--trilha);
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  font: 600 1.0625rem/1.3 var(--corpo);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.botao:hover {
+  border-color: var(--sinal);
+}
+
+.botao-principal {
+  border-color: var(--sinal);
+  background: var(--sinal);
+  color: var(--tinta);
+}
+
+.botao-principal:hover {
+  border-color: #fff;
+  background: #fff;
+}
+
+/* Resumo no formato da legenda de um desenho técnico */
+
+.resumo {
+  display: grid;
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  border: solid var(--trilha);
+  border-width: 1px 1px 0;
+}
+
+.resumo div {
+  padding: 0.9rem 1.1rem 1rem;
+  border-bottom: 1px solid var(--trilha);
+}
+
+.resumo dt {
+  color: var(--claro-2);
+  font-size: 0.9375rem;
+}
+
+.resumo dd {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+/* Seções */
+
+.secao {
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.secao h2,
+.contato h2 {
+  font-size: clamp(2.1rem, 5vw, 3rem);
+}
+
+.secao h3 {
+  font-size: 1.4rem;
+}
+
+.contexto {
+  color: var(--texto-2);
+  font-size: 1rem;
+}
+
+.abertura {
+  margin-top: 0.75rem;
+}
+
+#projetos h3 {
+  margin-top: 2.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--tinta);
+}
+
+.projeto {
+  display: grid;
+  gap: 1rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.projeto h4 {
+  font-size: 1.65rem;
+}
+
+.projeto .contexto {
+  margin-block: 0.5rem;
+}
+
+.projeto a {
+  display: inline-block;
+  padding-block: 0.25rem;
+}
+
+.projeto-texto {
+  display: grid;
+  gap: 1rem;
+  max-width: 42rem;
+}
+
+.projeto-texto img {
+  width: min(100%, 26rem);
+  border-radius: 4px;
+}
+
+.tecnologias {
+  color: var(--texto-2);
+  font-size: 1rem;
+}
+
+.terminal pre {
+  padding: 0.9rem 1.1rem;
+  border-radius: 4px;
+  background: var(--tinta);
+  color: var(--claro-2);
+  font: 400 0.875rem/1.65 var(--codigo);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Linha comprida continua recuada, para não parecer uma linha nova. */
+.terminal code {
+  display: block;
+  padding-left: 2ch;
+  font: inherit;
+  text-indent: -2ch;
+}
+
+.terminal .comando {
+  color: var(--sinal);
+}
+
+.terminal code + .comando {
+  margin-top: 0.6rem;
+}
+
+.terminal figcaption {
+  margin-top: 0.4rem;
+  color: var(--texto-2);
+  font-size: 1rem;
+}
+
+/* Etapas ligadas por um fio, como bornes */
+
+.fluxo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0;
+  padding: 0;
+  list-style: none;
+  font: 600 1.0625rem/1.3 var(--titulo);
+}
+
+.fluxo li {
+  display: flex;
+  align-items: center;
+}
+
+.fluxo li:not(:last-child)::after {
+  content: '';
+  width: 1.75rem;
+  margin-inline: 0.5rem;
+  background:
+    radial-gradient(circle, var(--elo) 3px, transparent 3.5px) right / 8px 8px no-repeat,
+    linear-gradient(var(--elo), var(--elo)) center / 100% 2px no-repeat;
+  height: 8px;
+}
+
+.faixa {
+  background: var(--papel-2);
+}
+
+.trajetoria {
+  display: grid;
+  padding: 0;
+  margin-top: 2.25rem;
+  list-style: none;
+}
+
+.trajetoria li {
+  position: relative;
+  padding: 0 0 2rem 2rem;
+}
+
+.trajetoria li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--elo);
+  border-radius: 50%;
+  background: var(--papel-2);
+}
+
+.trajetoria li:last-child::before {
+  background: var(--elo);
+}
+
+.trajetoria li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: calc(0.35rem + 14px);
+  bottom: -0.35rem;
+  width: 2px;
+  background: var(--elo);
+}
+
+.trajetoria li:last-child {
+  padding-bottom: 0;
+}
+
+.trajetoria p + p {
+  margin-top: 0.5rem;
+}
+
+.habilidades {
+  margin-block: 1.75rem;
+  border-top: 2px solid var(--tinta);
+}
+
+.habilidades div {
+  padding-block: 0.8rem;
+  border-bottom: 1px solid var(--linha);
+}
+
+.habilidades dt {
+  font: 600 1.2rem/1.35 var(--titulo);
+}
+
+.cursos {
+  display: grid;
+  gap: 2rem 3rem;
+  margin-top: 3.5rem;
+}
+
+.cursos ul {
+  margin-top: 0.9rem;
+  padding-left: 1.2rem;
+}
+
+.cursos li + li {
+  margin-top: 0.35rem;
+}
+
+.protecoes {
+  display: grid;
+  gap: 1.75rem 2.5rem;
+  margin-block: 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.protecoes p {
+  margin-top: 0.5rem;
+}
+
+section:has(> .protecoes) {
+  border-top: 1px solid var(--linha);
+}
+
+.contato {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: var(--tinta);
+  color: #fff;
+}
+
+.contato p {
+  margin-top: 0.75rem;
+  color: var(--claro-2);
+}
+
+.contato .email {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--sinal);
+  font: 600 clamp(1.25rem, 4.5vw, 2rem) / 1.2 var(--titulo);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 40rem) {
+  .topo {
+    --entrada: 0px;
+    --folga: 1rem;
+  }
+
+  .topo .largura {
+    display: flex;
+  }
+
+  .topo nav {
+    flex: 1;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+
+  /* O nome é a fonte do circuito: o trecho até a chave está sempre ligado. */
+  .topo .marca {
+    display: block;
+    margin-left: calc(-1 * var(--folga));
+    padding-right: 3.25rem;
+    font-size: 1.2rem;
+    line-height: 1.15;
+  }
+
+  .marca::before {
+    left: var(--folga);
+    right: 31px;
+    background: var(--sinal);
+  }
+
+  .marca svg {
+    position: absolute;
+    right: -5px;
+    bottom: calc(var(--fio) - 9px);
+    z-index: 1;
+    width: 36px;
+    height: 20px;
+    overflow: visible;
+    fill: var(--tinta);
+    stroke: #fff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: stroke 0.1s 0.15s;
+  }
+
+  .marca circle:first-of-type,
+  .topo:has([aria-current]) .marca svg {
+    stroke: var(--sinal);
+  }
+
+  .marca path {
+    transform: rotate(28deg);
+    transform-origin: 31px 10px;
+    transition: transform 0.2s ease-out;
+  }
+
+  .topo:has([aria-current]) .marca path {
+    transform: none;
+  }
+
+  .resumo {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .resumo div:nth-child(odd) {
+    border-right: 1px solid var(--trilha);
+  }
+
+  .habilidades div {
+    display: grid;
+    grid-template-columns: 14rem 1fr;
+    align-items: baseline;
+  }
+
+  .cursos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .protecoes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 52rem) {
+  .inicio-colunas {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .projeto {
+    grid-template-columns: 16rem 1fr;
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 60rem) {
+  .resumo {
+    grid-template-columns: 0.7fr 1.3fr 1.2fr 1.1fr;
+  }
+
+  .resumo div:not(:last-child) {
+    border-right: 1px solid var(--trilha);
+  }
+
+  .projeto {
+    grid-template-columns: 20rem 1fr;
+    gap: 4rem;
+  }
+
+  /* No computador, a trajetória vira um único fio horizontal. */
+  .trajetoria {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .trajetoria li,
+  .trajetoria li:last-child {
+    padding: 2.25rem 1.5rem 0 0;
+  }
+
+  .trajetoria li::before {
+    top: 0;
+  }
+
+  .trajetoria li:not(:last-child)::after {
+    left: 14px;
+    right: 0;
+    top: 6px;
+    bottom: auto;
+    width: auto;
+    height: 2px;
+  }
+}
+
+@media (max-width: 30rem) {
+  .acoes {
+    gap: 0.5rem;
+  }
+
+  .botao {
+    padding-inline: 0.8rem;
+  }
+}

@@ -1,0 +1,302 @@
+.painel {
+  container-type: inline-size;
+  align-self: center;
+  min-width: 0;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  border-radius: 8px;
+  background: var(--quadro);
+}
+
+.painel h2 {
+  font-size: 1.75rem;
+}
+
+.versoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 1rem 0 0;
+  padding: 3px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--tinta);
+}
+
+.versoes input {
+  position: absolute;
+  opacity: 0;
+}
+
+.versoes span {
+  display: block;
+  padding: 0.45rem;
+  border-radius: 4px;
+  color: var(--claro-2);
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.versoes input:checked + span {
+  background: var(--trilha);
+  color: #fff;
+  font-weight: 600;
+}
+
+.versoes input:focus-visible + span {
+  outline: 3px solid var(--sinal);
+  outline-offset: 1px;
+}
+
+/* Circuito */
+
+.circuito {
+  display: block;
+  width: min(100%, 30rem);
+  margin: 0.75rem auto 0;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circuito text {
+  fill: var(--claro-2);
+  stroke: none;
+  font: 400 14px var(--corpo);
+  text-anchor: middle;
+}
+
+.fio {
+  stroke: #5f9c94;
+}
+
+.chave path {
+  stroke: #fff;
+  stroke-width: 3.5;
+  transition: transform 0.25s ease-out;
+}
+
+.chave circle {
+  fill: var(--quadro);
+  stroke: #fff;
+}
+
+.chave-usuario path {
+  transform-origin: 130px 116px;
+}
+
+.chave-senha path {
+  transform-origin: 230px 116px;
+}
+
+.circuito:not(.usuario-fechado) .chave-usuario path,
+.circuito:not(.senha-fechada) .chave-senha path {
+  transform: rotate(28deg);
+}
+
+.fio-desvio {
+  stroke: var(--alerta);
+  visibility: hidden;
+}
+
+.circuito .fio-desvio text {
+  fill: var(--alerta);
+}
+
+.com-desvio .fio-desvio {
+  visibility: visible;
+}
+
+.corrente {
+  stroke: var(--sinal);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  animation: percorrer 0.7s ease-in-out;
+}
+
+.com-desvio .corrente {
+  stroke: var(--alerta);
+}
+
+.lampada circle {
+  fill: var(--quadro);
+}
+
+.lampada circle,
+.lampada path {
+  stroke: #5f9c94;
+}
+
+.aceso .lampada circle {
+  fill: var(--sinal);
+  animation: acender 0.7s step-end;
+}
+
+.com-desvio .lampada circle {
+  fill: var(--alerta);
+}
+
+.aceso .lampada path {
+  stroke: var(--tinta);
+}
+
+@keyframes percorrer {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes acender {
+  from {
+    fill: var(--quadro);
+  }
+}
+
+/* Formulário */
+
+.painel form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.painel form .botao {
+  grid-column: 1 / -1;
+}
+
+.painel form label {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--claro-2);
+  font-size: 1rem;
+}
+
+.painel form input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.6rem;
+  border: 1.5px solid #5f9c94;
+  border-radius: 4px;
+  background: var(--tinta);
+  color: #fff;
+  font: 400 1rem/1.4 var(--codigo);
+}
+
+.preencher {
+  margin-top: 0.6rem;
+  color: var(--claro-2);
+  font-size: 1rem;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sinal);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration-thickness: 2px;
+}
+
+.preencher .link {
+  padding: 0.3rem 0.4rem;
+}
+
+/* Espaço fixo, para o painel não pular quando o resultado muda. */
+.veredito {
+  min-height: 5lh;
+  margin-top: 0.6rem;
+}
+
+.veredito strong {
+  color: var(--sinal);
+}
+
+.veredito.invadido strong {
+  color: var(--alerta);
+}
+
+.consulta {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 4px;
+  background: var(--tinta);
+  color: var(--claro-2);
+  font: 400 0.875rem/1.75 var(--codigo);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.consulta code {
+  display: block;
+  font: inherit;
+}
+
+.consulta b {
+  color: #ffd479;
+  font-weight: 400;
+}
+
+.consulta .separado {
+  margin-left: 0.25rem;
+  padding: 0.05rem 0.4rem;
+  border: 1px solid #5f9c94;
+  border-radius: 3px;
+}
+
+.nota {
+  margin-top: 0.75rem;
+  color: var(--claro-2);
+  font-size: 1rem;
+}
+
+.nota a {
+  color: var(--sinal);
+}
+
+/* O painel se ajusta à própria largura, não à da tela. */
+@container (min-width: 18.5rem) {
+  .veredito {
+    min-height: 4lh;
+  }
+}
+
+@container (min-width: 22rem) {
+  .veredito {
+    min-height: 3lh;
+  }
+}
+
+@container (min-width: 27rem) {
+  .painel form {
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+  }
+
+  .painel form .botao {
+    grid-column: auto;
+  }
+}
+
+/* Em painel estreito o desenho encolhe, então o texto dele cresce. */
+@container (max-width: 27rem) {
+  .circuito text {
+    font-size: 18px;
+  }
+}
+
+@container (max-width: 18.5rem) {
+  .circuito text {
+    font-size: 22px;
+  }
+}

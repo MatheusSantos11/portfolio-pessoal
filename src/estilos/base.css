@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light;
+
+  /* As cores vêm do banner do GitHub. Vermelho é só para o ataque. */
+  --tinta: #0d1b24;
+  --quadro: #12303a;
+  --trilha: #2c6e68;
+  --sinal: #6ff0d3;
+  --elo: #0c665b;
+  --papel: #f0f5f4;
+  --papel-2: #dfeae7;
+  --linha: #b9cdc8;
+  --texto-2: #46595f;
+  --claro-2: #b4ccc8;
+  --alerta: #ff7a70;
+
+  --titulo: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --corpo: 'Barlow', system-ui, sans-serif;
+  --codigo: 'JetBrains Mono', Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 3.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.125rem/1.55 var(--corpo);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--titulo);
+  font-weight: 600;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p,
+pre,
+figure,
+dl,
+dd,
+ol,
+ul {
+  margin: 0;
+}
+
+p,
+li {
+  text-wrap: pretty;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--elo);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--trilha);
+  outline-offset: 3px;
+}
+
+.inicio :focus-visible,
+.topo :focus-visible,
+.contato :focus-visible {
+  outline-color: var(--sinal);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 3;
+  padding: 0.6rem 1rem;
+  background: var(--sinal);
+  color: var(--tinta);
+}
+
+.pular:focus {
+  top: 0.5rem;
+}
+
+.largura {
+  width: min(100% - 2.5rem, 72rem);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
