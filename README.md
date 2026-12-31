@@ -1,55 +1,44 @@
-# 🚀 Portfólio Profissional & Dashboard de Cibersegurança
+# Portfólio de Matheus Santos
 
-Portfólio interativo desenvolvido em **Python (Dash & Plotly)** para a avaliação acadêmica (CP1) e para o posicionamento de marca pessoal como **Engenheiro de Software**. O projeto une desenvolvimento full-stack, infraestrutura, cibersegurança e uma análise de mercado baseada em dados reais sobre investimentos globais em segurança da informação.
+Site pessoal com foco em cibersegurança. Mostra projetos, trajetória e uma demonstração de SQL Injection que roda no navegador.
 
----
+## A demonstração
 
-## 🛠️ Tecnologias e Stack Utilizadas
+O topo da página tem um login com duas versões, baseado no projeto [GuardAI](https://github.com/MatheusSantos11/GuardAI-Agente-Inteligente-para-Ciberseguran-a-e-An-lise-de-Vulnerabilidades):
 
-*   **Backend & Interface:** Python 3.11+, Dash, Dash Bootstrap Components (Tema *Darkly*).
-*   **Análise de Dados & Gráficos:** Pandas, Plotly Express, Openpyxl.
-*   **Servidor Web (Produção):** Gunicorn.
-*   **Infraestrutura & Deploy:** Render (Cloud Hosting), Cloudflare Tunnels (Self-hosting), Git & GitHub, Ubuntu/Linux.
-*   **Linguagens & Ecossistema:** Java, C#, C++, Python, JavaScript, TypeScript, React, Node.js, SQL, Power BI.
+- **Vulnerável:** o texto digitado é colado dentro do comando SQL. Com `' OR '1'='1` no campo de senha, o login aceita sem a senha certa.
+- **Corrigida:** o comando é fixo e os valores são enviados separados (consulta parametrizada). O mesmo texto vira só uma senha errada.
 
----
+O circuito desenha essa lógica. `AND` são chaves em série, e o `OR` do ataque é um caminho em paralelo que não passa por elas.
 
-## 📱 Funcionalidades do Sistema
+O banco é um SQLite real ([sql.js](https://github.com/sql-js/sql.js)) com um usuário fictício. Nada do que é digitado sai do navegador. O código está em [`src/seguranca/login.ts`](src/seguranca/login.ts), e os testes, em [`login.test.ts`](src/seguranca/login.test.ts).
 
-1.  **Quem Sou Eu:** Apresentação profissional destacando a transição da base técnica em hardware/eletroeletrônica (SENAI) para o desenvolvimento de software corporativo e cibersegurança (FIAP).
-2.  **Qualificações Interativas:** Sistema de cartões modais dinâmicos detalhando formações acadêmicas, cursos técnicos e certificações de mercado.
-3.  **Competências Técnicas (Skills):** Barras de progresso e distintivos (*badges*) divididos entre stack de desenvolvimento, infraestrutura, nuvem (GCP) e ferramentas analíticas.
-4.  **Análise de Dados (Cybersecurity):** Dashboard interativo com gráficos de linha e barras analisando a escalabilidade dos investimentos globais em cibersegurança entre 2020 e 2024.
-5.  **Design Responsivo (Mobile & Desktop):** Layout adaptado automaticamente para computadores, tablets e telemóveis através de regras de CSS personalizadas na pasta `assets/`.
+## Segurança do site
 
----
+Os cabeçalhos ficam em [`render.yaml`](render.yaml) e [`vercel.json`](vercel.json): política de conteúdo (CSP) sem fontes externas, bloqueio de uso em iframe e HTTPS obrigatório. O site não usa cookies nem rastreadores.
 
-## 🎓 Certificações & Formações Exibidas
+## Como rodar
 
-*   **Graduação em Engenharia de Software** (FIAP | Previsão: 2028)
-*   **Especialização em Segurança de Dados** (FIAP | 2026)
-*   **Google Certified Associate Cloud Engineer** (Alura | 2026)
-*   **Extensões em Defesa Cibernética (FIAP | 2026):**
-    *   Biohacking, Deep Web e Criptografia
-    *   Cybersecurity Hacker Skills
-    *   Perícia Forense em Defesa Cibernética
-*   **Curso Avançado de C#** (.NET / Alura | 2026)
-*   **Análise de Dados e Power BI** (SENAI | 2024)
-*   **Técnico de Manutenção Eletroeletrônica** (SENAI | 2024)
-*   **Ensino Médio Técnico em Informática** (ETIP | 2024)
+Requer Node.js 22 ou mais novo.
 
----
+```bash
+npm install
+npm run dev      # desenvolvimento
+npm test         # testes da demonstração e dos cabeçalhos
+npm run build    # versão final, em dist/
+npm run preview  # abre a versão final com os cabeçalhos de segurança
+```
 
-## 📂 Estrutura do Repositório
+## Como publicar
 
-```text
-portfolio-pessoal/
-│
-├── assets/
-│   ├── style.css           # Estilos e responsividade mobile
-│   ├── favicon.ico         # Ícone da aplicação
-│   └── [imagens/logos]     # Logótipos institucionais e foto de perfil
-│
-├── app.py                  # Código principal da aplicação Dash
-├── requirements.txt        # Dependências do projeto Python
-└── Cybersecurity_Investment_Dataset_2020_2024.xlsx  # Dataset de análise de mercado
+No [Render](https://dashboard.render.com/), crie um Blueprint com este repositório. O `render.yaml` já traz os comandos e os cabeçalhos de segurança. Depois disso, cada mudança na `main` vai ao ar sozinha.
+
+## Como atualizar
+
+- **Textos, projetos e cursos:** edite [`src/dados.ts`](src/dados.ts). O site e o currículo usam o mesmo arquivo.
+- **Currículo em PDF:** com `npm run dev` aberto, acesse `/curriculo.html`, salve em PDF (A4, sem cabeçalho nem rodapé) e substitua `public/curriculo-matheus-santos.pdf`.
+- **`security.txt`:** renove a data `Expires` em `public/.well-known/security.txt` antes de 30/12/2027.
+
+## Versão anterior
+
+A pasta [`cyber/`](cyber) guarda a primeira versão do portfólio, feita em Python com Dash e Plotly para um trabalho da FIAP. Os números do gráfico dessa versão são ilustrativos.
