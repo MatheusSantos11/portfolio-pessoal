@@ -15,6 +15,10 @@ export const pessoa = {
   curriculo: '/curriculo-matheus-santos.pdf',
   objetivo:
     'Estudo Engenharia de Software na FIAP e procuro estágio ou vaga júnior em cibersegurança. Também me interesso por desenvolvimento e infraestrutura.',
+  // Título e resumo que abrem o currículo.
+  titulo: 'Estudante de Engenharia de Software',
+  resumo:
+    'Curso Engenharia de Software na FIAP e busco estágio ou vaga júnior em cibersegurança, desenvolvimento ou infraestrutura. Trabalhei dois anos como Jovem Aprendiz na Bridgestone, com diagnóstico de falhas, automação industrial e rotinas em C++, Python e C#. Nos meus projetos, pratico segurança com demonstrações de SQL Injection, criptografia e testes automatizados.',
 }
 
 export const resumoRapido = [
@@ -25,15 +29,39 @@ export const resumoRapido = [
 ]
 
 export const experiencia = {
-  cargo: 'Jovem Aprendiz, SENAI / Bridgestone',
-  periodo: 'Janeiro de 2023 a dezembro de 2024',
+  cargo: 'Jovem Aprendiz (Eletricista de Manutenção)',
+  local: 'SENAI / Bridgestone',
+  periodo: '01/2023 – 12/2024',
   atividades: [
     'Diagnóstico de falhas, interpretação de diagramas elétricos e automação de sistemas industriais.',
     'Desenvolvimento de rotinas e lógica de programação em C++, Python e C#.',
     'Análise de dados em Excel e Power BI e apoio a atividades operacionais.',
-    'Resolução de problemas técnicos em equipe, seguindo as normas de segurança.',
+    'Resolução de problemas técnicos em equipe, seguindo normas de segurança.',
   ],
 }
+
+export const formacao = [
+  {
+    titulo: 'Engenharia de Software',
+    local: 'FIAP',
+    periodo: 'Conclusão prevista: 2028',
+  },
+  {
+    titulo: 'Eletricista de Manutenção Eletroeletrônica',
+    local: 'SENAI A. Jacob Lafer',
+    periodo: '01/2023 – 12/2024',
+  },
+  {
+    titulo: 'Técnico em Informática',
+    local: 'Centro Educacional ETIP',
+    periodo: 'Concluído em 2024',
+  },
+]
+
+export const idiomas = [
+  { idioma: 'Inglês', nivel: 'Avançado (Cultura Inglesa)' },
+  { idioma: 'Espanhol', nivel: 'Básico' },
+]
 
 export type Projeto = {
   nome: string
@@ -159,24 +187,34 @@ export const habilidades = [
 
 export const estudadas = ['Java', 'Node.js', 'Google Cloud', 'Docker']
 
+// Etiquetas da coluna de habilidades do currículo.
+export const etiquetas = [
+  { grupo: 'Linguagens', itens: ['Python', 'C++', 'C#', 'TypeScript', 'JavaScript', 'SQL'] },
+  {
+    grupo: 'Tecnologias',
+    itens: ['Linux (Ubuntu)', 'Git e GitHub', 'React', 'Power BI', 'Excel', 'MQTT', 'Node-RED'],
+  },
+  { grupo: 'Também estudei', itens: estudadas },
+]
+
 export const cursos = [
   {
     area: 'Segurança',
     itens: [
-      'Segurança de Dados (FIAP)',
-      'Perícia Forense em Defesa Cibernética (FIAP)',
-      'Cybersecurity Hacker Skills (FIAP)',
-      'Cybersecurity (FIAP)',
-      'Biohacking, Deep Web e Criptografia (FIAP)',
+      { nome: 'Segurança de Dados', local: 'FIAP', ano: 2026 },
+      { nome: 'Perícia Forense em Defesa Cibernética', local: 'FIAP', ano: 2026 },
+      { nome: 'Cybersecurity Hacker Skills', local: 'FIAP', ano: 2026 },
+      { nome: 'Cybersecurity', local: 'FIAP', ano: 2026 },
+      { nome: 'Biohacking, Deep Web e Criptografia', local: 'FIAP', ano: 2026 },
     ],
   },
   {
     area: 'Nuvem, código e dados',
     itens: [
-      'Google Associate Cloud Engineer, curso da Alura em parceria com o Google',
-      'Desenvolvimento C# (Alura)',
-      'Análise de Dados e Power BI (SENAI)',
-      'Ética na Inteligência Artificial (SENAI)',
+      { nome: 'Google Associate Cloud Engineer', local: 'Alura, parceria com o Google', ano: 2026 },
+      { nome: 'Desenvolvimento C#', local: 'Alura', ano: 2026 },
+      { nome: 'Análise de Dados e Power BI', local: 'SENAI', ano: 2024 },
+      { nome: 'Ética na Inteligência Artificial', local: 'SENAI', ano: 2024 },
     ],
   },
 ]
