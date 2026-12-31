@@ -17,7 +17,8 @@ export function Curriculo() {
       <header>
         <h1>{pessoa.nomeCompleto}</h1>
         <p>
-          {pessoa.cidade} · <a href={`mailto:${pessoa.email}`}>{pessoa.email}</a>
+          {pessoa.cidade} · <a href={`mailto:${pessoa.email}`}>{pessoa.email}</a> ·{' '}
+          <a href={pessoa.site}>{semProtocolo(pessoa.site)}</a>
         </p>
         <p>
           <a href={pessoa.linkedin}>{semProtocolo(pessoa.linkedin)}</a> ·{' '}
