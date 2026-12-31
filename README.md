@@ -42,7 +42,7 @@ O site roda no Render como Web Service, com esta configuração:
 | Build Command | `npm ci && npm run build` |
 | Start Command | `npm start` |
 
-Cada mudança na `main` vai ao ar sozinha.
+Depois de juntar uma mudança na `main`, publique no painel do Render: **Manual Deploy → Deploy latest commit**.
 
 ## Como atualizar
 
