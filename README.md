@@ -2,6 +2,8 @@
 
 Site pessoal com foco em cibersegurança. Mostra projetos, trajetória e uma demonstração de SQL Injection que roda no navegador.
 
+**No ar:** https://portfolio-cybersec-dd5a.onrender.com
+
 ## A demonstração
 
 O topo da página tem um login com duas versões, baseado no projeto [GuardAI](https://github.com/MatheusSantos11/GuardAI-Agente-Inteligente-para-Ciberseguran-a-e-An-lise-de-Vulnerabilidades):
@@ -15,7 +17,7 @@ O banco é um SQLite real ([sql.js](https://github.com/sql-js/sql.js)) com um us
 
 ## Segurança do site
 
-Os cabeçalhos ficam em [`render.yaml`](render.yaml) e [`vercel.json`](vercel.json): política de conteúdo (CSP) sem fontes externas, bloqueio de uso em iframe e HTTPS obrigatório. O site não usa cookies nem rastreadores.
+Os cabeçalhos ficam em [`vercel.json`](vercel.json), e o [`servidor.js`](servidor.js) envia os mesmos no Render: política de conteúdo (CSP) sem fontes externas, bloqueio de uso em iframe e HTTPS obrigatório. O site não usa cookies nem rastreadores.
 
 ## Como rodar
 
@@ -24,14 +26,23 @@ Requer Node.js 22 ou mais novo.
 ```bash
 npm install
 npm run dev      # desenvolvimento
-npm test         # testes da demonstração e dos cabeçalhos
+npm test         # testes da demonstração
 npm run build    # versão final, em dist/
-npm run preview  # abre a versão final com os cabeçalhos de segurança
+npm start        # abre a versão final com os cabeçalhos de segurança
 ```
 
 ## Como publicar
 
-No [Render](https://dashboard.render.com/), crie um Blueprint com este repositório. O `render.yaml` já traz os comandos e os cabeçalhos de segurança. Depois disso, cada mudança na `main` vai ao ar sozinha.
+O site roda no Render como Web Service, com esta configuração:
+
+| Campo | Valor |
+| --- | --- |
+| Root Directory | vazio |
+| Runtime | Node |
+| Build Command | `npm ci && npm run build` |
+| Start Command | `npm start` |
+
+Cada mudança na `main` vai ao ar sozinha.
 
 ## Como atualizar
 

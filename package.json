@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
+    "start": "node servidor.js",
     "test": "vitest run"
   },
   "dependencies": {
@@ -15,6 +15,7 @@
     "@fontsource/jetbrains-mono": "^6.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "sirv": "^3.0.2",
     "sql.js": "^1.17.0"
   },
   "devDependencies": {
